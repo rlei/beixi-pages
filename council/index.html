@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#122f3a"><meta name="referrer" content="no-referrer">
+<title>北汐 · 市政年表</title><link rel="icon" href="../years/tide.svg">
+<link rel="stylesheet" href="council.css">
+<script defer src="terms.js"></script><script defer src="model.js"></script><script defer src="series.js"></script><script defer src="council.js"></script>
+</head>
+<body>
+<header><div class="wrap mast"><a class="word" href="../"><img src="../years/beixi.svg" alt="北汐"></a><span>城市档案</span><span class="num">2027 — 2064</span><a class="back" href="../">回到游戏 ↗</a></div></header>
+<main class="wrap">
+<section class="head"><div><div class="over">北 汐 市 志　 /　政 策 试 算</div><h1>市政年表</h1></div>
+<div class="source"><span id="seed"></span><button id="switch">换一局</button></div></section>
+<form hidden id="load"><div class="codes" id="codes"></div><label for="code">粘贴完整的 BX27 复盘码</label><div><input id="code" spellcheck="false" autocapitalize="characters" maxlength="80" autocomplete="off" placeholder="BX27-…"><button>载入</button></div></form>
+<p id="error" role="alert" hidden></p>
+<div id="all" hidden>
+<section class="controls">
+<label>2039 年起<select id="mode"><option value="auto">每四年选举</option><option value="pair">两党连续执政对照</option><option value="base">沿用 BX27 原规则</option><option value="harbor">假设港湾党一直执政</option><option value="sail">假设新航党一直执政</option></select></label>
+<label>2038 员工持股<select id="staff"><option value="0">不追加赠股</option><option value="1">无偿转让 4%</option><option value="2">赠 2% ＋ 利润购股</option></select></label>
+<label class="financeChoice">财政规则<select id="rule"><option value="long">跨届投资</option><option value="flex">仅动用结余</option><option value="fixed">旧专项上限</option></select></label>
+<button id="reset">还原试算</button>
+</section>
+<div class="summaryRow"><p id="intro"></p><button id="pairButton" type="button">两党对照</button></div>
+<div class="layout">
+<article class="chart">
+<div class="bar"><div class="segments"><button aria-pressed="true" id="city">城市</button><button aria-pressed="false" id="life">民生</button><button aria-pressed="false" id="port">港企</button><button aria-pressed="false" id="fiscal">财政</button></div><div class="dash" id="overlayBox"><input aria-label="显示对照线" type="checkbox" checked id="overlay"><span></span><select id="against" aria-label="虚线对照"><option value="flex">仅动用结余</option><option value="fixed">旧专项上限</option><option value="base">BX27 原局</option></select></div>
+<div class="segments" hidden id="style"><button aria-pressed="true" id="levels">数值</button><button aria-pressed="false" id="gaps">差额</button></div></div>
+<div id="pairLegend" hidden><span>港湾党</span><span>新航党</span><small>同一开局 · 同一行情</small></div>
+<div id="legend" class="legend"><span>当年执政</span><b>港湾党</b><b>新航党</b><span>◆ 年末选举</span></div>
+<div id="viz" role="slider" aria-label="查看逐年数据" aria-valuemin="2027" aria-valuemax="2064" tabindex="0"></div>
+<div class="navigate"><button id="prev" aria-label="上一年">‹</button><div><strong id="year"></strong><span id="holder"></span></div><button id="next" aria-label="下一年">›</button></div>
+<section id="readout" hidden aria-live="polite"></section>
+<section id="ledger" hidden aria-label="市财政决算"></section>
+<div id="detail" aria-live="polite"></div>
+</article>
+<aside id="scores" hidden>
+<div class="sub"><h2>执政 26 年</h2><span>2039 — 2064</span></div>
+<div id="compareTable"></div>
+<div id="investTable"></div>
+</aside>
+<aside id="elections">
+<div class="sub"><h2>历届开票</h2><span>101 票</span></div>
+<div class="keys"><span>年末</span><span>港湾</span><span>新航</span><span>结果</span></div>
+<div id="ballots"></div>
+<p class="fine" id="tally"></p>
+<div class="outcome"><h2>到 2064 年</h2><div id="results"></div></div>
+</aside>
+</div>
+<section class="method">
+<h2>这届政府把钱花在哪儿？</h2>
+<p class="introPolicy">“跨届投资”沿用上一版的年度专项和结余规则。两党还会分配当年实际完成的一般公共工程款，最多拿出两成，每位居民每年不超过 450 元。转去做实训和货运项目的资金不再用于普通市政设施。项目次年起效，换届后继续发挥作用。</p>
+<div class="policies">
+<div><h3>港湾党</h3><p><strong>约八成项目款投向技校实训，两成用于货运设施。</strong>企业有订单、付得起工资、当地还有求职者，实训才可能帮人转岗。</p><p>常规经费用于社区岗位和转岗辅导。上年失业率达到 8% 时，最多用七成追加款购买当年岗位，平时最多用四成半。余款按原失业金比例加发，每人最多多领三分之一。发不完的钱留在市财政。</p></div>
+<div><h3>新航党</h3><p><strong>约八成项目款投向货运设施，两成用于技校实训。</strong>货运枢纽可吸引更多订单，但客户不一定签约，货物也可能因运力不足转去邻港。</p><p>常规经费用于泊位和招揽货源。运力余量不足 12 万吨时，追加款优先补缺，最多再扩建 4 万吨，次年投用。其余投入货运接驳，未来四年有机会接到新订单。即使中途换届，建好的设施仍能使用。</p></div>
+</div>
+<details><summary>看计票规则、预算和试算边界</summary>
+<p>前三次大选按原规则重演，胜选后当晚兑现一次性承诺。彩色带表示当年执政党，菱形颜色表示年末赢家，下一届任期从次年算起。2038 年后的轮替只在试算中发生。选择“一直执政”会从 2039 年起指定执政党，跳过后六次投票。</p>
+<p>每届沿用 98 户街坊及三家主角，各投一票。街坊会看党派偏好、上次投票、四年里工作的稳定程度、存款和破产、全市失业率与货运变化及财政压力。三家主角按家庭偏好和处境投票。票数过半即当选，允许连任。选票使用独立的固定随机序列。换届不改写前十二年的法案，也不会让已卸任的沈岚重新任职。</p>
+<p>两党按相同规则编预算。常规专项以 120 万元和上年公共工程支出的 10% 中较小者为限。重整和托管时分别保留 68% 和 35%，暂停追加。选“仅动用结余”可重现上版的选举和财政路径，选“旧专项上限”可回到没有追加专项的版本。</p>
+<p>选择“跨届投资”或“仅动用结余”后，每年按上年公共服务与失业保障支出的两个月用量预留资金，向上取整到万元。年初余额超过预留目标的部分，最多拿出三分之一追加专项，按整万元拨付。预留目标只限制追加，经济衰退时仍可能出现赤字。</p>
+<p>一般公共工程支出先按原有规则结算。未承诺的资金超过 3,820 万时会增加工程预算。扣除计划支出后，当年一般预算如有盈余，九成追加给公共工程。动用往年结余的专项单独列支，避免挤掉这笔工程款。</p>
+<p>“跨届投资”按每人 4 万元安排实训。预计七成结业，已有培训或学徒制度时为八成。可转岗人数受本地求职人数、被机器替代的工序和企业工资预算限制。每年按有效货运设施投入估算潜在订单，每次争取成功率 70%，机会随投入增加而逐渐趋近每年 30 次。技能和设施的有效规模每年衰减一成。技能人数按估计值计算，显示时取整。</p>
+<p>两党对照从 2039 年分别固定由一党执政，后续不计票。两条路径使用相同开局、家庭选择和外部冲击，各自结算税收和预算。差额按港湾党减新航党计算。失业率保留原模型的 2.5% 下限。人均工资额指全市工资总额除以常住人口，包含没有工作的人。劳动份额为工资总额占全市产出的比重。</p>
+<p>以上均为待检验的游戏参数。社区岗位按公共部门工资折算，转岗辅导最多增加 20 个百分点的培训机会。泊位每增加 1 万吨运力要 32 万元。常规扩建每年最多 2 万吨。每 20 万元招揽一次，成功率 52%。接驳投资从次年起连续四年，每 160 万元每年可多争取一次订单，不足部分按比例折算概率。每次成功增加 1 万吨潜在需求。没有货源或运力时，扩建和招揽不保证实际货运增长。</p>
+<p>单一路径视图中的虚线可选用相同执政方式和持股决定下的旧预算，或复盘码对应的 BX27 原局。选举结果会随经济变化，长期差异包含轮替带来的影响。切换员工持股只替换 2038 年那一次赠股决定，其他选择不动。员工持股达到 4% 时，自动化推进系数降至 0.8。持股变化不直接增加生产率。选择利润购股后，员工持股达到 6% 且现金和利润符合条件时，改发奖金。本页展示单次路径，不能用来估算胜率。每行图表有独立刻度，左侧数值跟随选中年份。</p></details>
+</section>
+</div><div id="waiting">正在读入北汐的逐年账本…</div>
+</main><footer class="wrap">北汐　·　BX27 政策试算　 /　只在本机计算，不改写游戏进度。</footer>
+</body></html>

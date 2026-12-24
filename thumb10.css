@@ -1,0 +1,16 @@
+.heading10{display:flex;align-items:center;gap:clamp(12px,1.3vw,18px);margin:0 0 12px}
+.thumb10{display:block;width:27%;max-width:148px;flex-shrink:0;cursor:zoom-in;border:none;background:#20384a;box-shadow:0 0 0 1px #283f48;min-height:0;padding:0;overflow:hidden;border-radius:0}
+.thumb10 img{display:block;width:100%;height:auto;aspect-ratio:9/4;image-rendering:pixelated}
+.thumb10:focus-visible{outline:3px solid #aa4129;outline-offset:3px}
+.caption10{min-width:0}
+.e7 .heading10 .kicker7{line-height:1.35;letter-spacing:.085em;font-size:.81rem;margin:0}
+.e7 .heading10 .kicker7:before{display:none}
+.e7 .heading10 h1{margin:.12em 0 0;line-height:1.3;font-size:clamp(1.38rem,2.1vw,1.84rem);letter-spacing:.015em;text-wrap:balance;line-break:strict}
+.fullArt10 figcaption{display:none}
+@media(max-width:800px){
+ .heading10{gap:12px;margin:15px 0 9px}
+ .thumb10{width:28%;max-width:124px}
+ .e7 .heading10 h1{font-size:clamp(1.22rem,5.45vw,1.43rem)}
+ .e7 .heading10 .kicker7{font-size:.76rem}
+}
+@media(max-width:355px){.heading10{gap:10px}.thumb10{width:26%}.e7 .heading10 h1{font-size:1.16rem}}

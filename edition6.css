@@ -1,0 +1,72 @@
+.vignette6{display:grid;grid-template-columns:clamp(115px,28%,190px) minmax(0,1fr);align-items:center;gap:14px;padding:12px 0;margin:13px 0 18px;border-block:1px solid #c8c0ab;color:#394e54;font-size:.95rem;line-height:1.55}
+.vignette6 b{display:block;color:#193e41;margin-bottom:4px}
+.cut6{display:block;width:100%;image-rendering:pixelated}
+.orders6{margin:15px 0}
+.futureMail .mail5,.gate6,.run6,.alt6,.study6 .historyLine{scroll-margin:74px 0 20px}
+.futureMail .letter5{max-width:100%;min-width:0}
+.futureMail .scroller{overscroll-behavior-inline:contain;max-width:100%;scrollbar-width:thin}
+.futureMail .scroller table{white-space:nowrap;min-width:100%}
+.futureMail .scroller td,.futureMail .scroller th{white-space:nowrap}
+.futureMail .studyTable table{max-width:100%}
+.futureMail h3{margin:21px 0 8px}
+.futureMail .byline5 h3{margin:0}
+.futureMail .sign6{text-align:right;font-family:var(--title);line-height:1.75;margin:25px 0 15px}
+.timeline6{padding:0;margin:12px 0 18px;list-style:none}
+.timeline6 li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px dotted #b5b4a1}
+.timeline6 b{color:#93402c;letter-spacing:.045em;font:700 1rem/1.65 var(--mono)}
+.gate6{border-top:1px dashed #898874;margin:23px 0 15px;padding-top:20px;outline:none}
+.run6,.alt6{outline:none}
+.badge6{position:relative;background:#173444;color:#ffefcb;text-align:center;padding:clamp(16px,5vw,36px);outline:1px solid #d5af6f;outline-offset:-8px;margin-bottom:26px;box-shadow:0 6px 0 #28393e21}
+.badge6.bond{background:#522e2d}.badge6.seal{background:#1b4848}
+.badge6 .cut6{max-width:300px;margin:6px auto 16px}
+.badge6 small{color:#ffe5a7;letter-spacing:.13em}
+.badge6 h2,.study6 h2{margin:.4em 0;letter-spacing:.02em}
+.badge6 h2{color:#fff3d4;font-size:clamp(1.48rem,4vw,2.1rem)}
+.badge6 p{max-width:27em;margin:12px auto;color:#fff4d9;text-align:left}
+.badge6>div{color:#ecc888;border-top:1px solid #bea57770;margin:17px auto 5px;padding-top:12px;font-size:.83rem;letter-spacing:.22em}
+.study6{padding-top:12px;border-top:4px solid #205b55}
+.study6>small{font-weight:bold;letter-spacing:.1em;color:var(--green)}
+.study6 .highlight6{color:var(--green);font-weight:700;background:#e2edde;padding:8px 10px}
+.study6 details,.futureMail .knot5{padding-block:7px;margin:6px 0}
+.study6 .historyLine{padding:12px 0;gap:8px;text-align:left;flex-wrap:wrap}
+.study6 .historyLine small{font-weight:500;color:#246053}
+.track6{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:.92rem}
+.track6 progress{flex:1;min-width:25px;width:50%;height:13px;accent-color:var(--green)}
+.track6 b{white-space:nowrap}
+.plot6{margin:16px 0 10px;padding:12px 8px 6px;background:#f3f2e7}
+.plot6>small{display:block;margin-bottom:8px}
+.plot6 text{fill:#344950;font-size:14px;font-family:var(--body)}
+.plot6 svg{width:100%;overflow:visible}
+.legend6{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 14px;font-size:.89rem}
+.legend6 b{color:#af3e25}
+.legend6 b+b{color:#126551}
+.legend6 b:before,.legend6 span:before{display:inline-block;content:"";vertical-align:middle;margin-right:5px;height:3px;width:15px;background:currentColor}
+.legend6 span:before{height:11px;background:#b1d5be}
+.alt6:not(:empty){border-top:3px solid #ba4b30;margin-top:22px}
+@media(max-width:550px){
+ .vignette6{gap:9px;grid-template-columns:96px minmax(0,1fr);font-size:.9rem}
+ .badge6{margin-inline:-4px;padding:21px}
+ .futureMail .studyTable table{font-size:.85rem}
+ .futureMail .studyTable td,.futureMail .studyTable th{padding:7px 2px}
+ .futureMail .studyTable td{word-break:normal}
+ .study6 h2{font-size:1.36rem}
+ .plot6{margin-inline:-5px}
+ .plot6 text{font-size:16px}
+ .timeline6 li{grid-template-columns:42px minmax(0,1fr);gap:6px}
+}
+@media(max-width:365px){
+ .vignette6{grid-template-columns:78px minmax(0,1fr)}
+ .futureMail .studyTable table{font-size:.8rem}
+ .futureMail .studyTable th:first-child:nth-last-child(4){width:24%}
+}
+.capacity6{margin:-12px 0 15px}
+.capacity6 svg{width:100%;max-height:42px}
+.capacity6 small{color:#51645e;display:block;margin-top:3px}
+.futureMail .studyTable .link{min-height:36px;font-size:.92rem;padding:4px 2px}
+.letterJump6{margin-top:5px;text-align:left;justify-content:flex-start}
+@media(max-width:550px){
+ .plot6 text{font-size:21px}
+ .futureMail .studyTable table{font-size:.875rem}
+ .study6 h2,.futureMail .badge6 h2{text-wrap:balance}
+}
+@media(max-width:360px){.plot6 text{font-size:24px}}

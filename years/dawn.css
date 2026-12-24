@@ -1,0 +1,71 @@
+/* Opening shot. Keep the clock and the jetty in the same column on a phone. */
+#dawnAgain{padding:0;gap:8px;letter-spacing:.14em;color:#fff0cd;font-family:"Songti SC","Noto Serif CJK SC",serif}
+#dawnAgain img{width:1.55em;height:1.55em}
+#dawn{
+ --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;
+ --mark:71%;--baseline:49%;--anchor:40%;--sign:clamp(210px,min(27vw,46vh),450px);
+ position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
+ padding:0;margin:0;border:none;border-radius:0;box-shadow:none;background:#142b41;
+ overflow:hidden;color:#fff4d8;cursor:pointer;isolation:isolate;touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;user-select:none;transition:opacity .55s ease
+}
+#dawn:not([open]){display:none}
+#dawn::backdrop{background:transparent}
+#dawn.depart{opacity:0;pointer-events:none}
+#dawn .inlet,#dawn .inlet::before,#dawn .inlet::after,#dawn canvas,#dawn .firstLight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#dawn .inlet{isolation:isolate;background:#112940}
+#dawn canvas{display:block;image-rendering:pixelated;object-fit:cover;object-position:var(--anchor) 38%;transform-origin:var(--anchor) 42%;animation:bxPull 11s cubic-bezier(.16,.58,.24,1) both}
+#dawn .firstLight{background:radial-gradient(ellipse 52% 56% at 24% -5%,#ffe8b3cc,#ffab7996 25%,#ed839651 49%,transparent 94%),linear-gradient(151deg,#fdabb33b,transparent 58%);mix-blend-mode:screen;animation:bxSun 8s ease-out both}
+#dawn .inlet::after{content:"";background:
+ radial-gradient(ellipse 39% 57% at var(--mark) var(--baseline),#061a30c9 0%,#091d33a8 40%,#0a1e3290 55%,transparent 100%),
+ linear-gradient(to top,#06162ec9 0%,#0a233928 24%,transparent 44%),
+ linear-gradient(90deg,transparent 30%,#06182c33 57%,#0516327d 100%);animation:bxVeil 3.8s .25s ease both}
+#dawn::after{content:"";position:absolute;inset:0;pointer-events:none;background:#10293c;opacity:0;animation:bxReveal .84s ease-out both}
+#dawn .inscription{position:absolute;left:var(--mark);top:var(--baseline);transform:translate(-50%,-50%);width:max-content;max-width:96%;text-align:center;pointer-events:none}
+#dawn #dawnTitle{font:600 5rem/1 var(--serif);width:var(--sign);margin:0 auto;padding:0;transform:translateX(3.2%);color:inherit}
+#dawnTitle img{display:block;width:100%;height:auto;aspect-ratio:2370/1040;filter:drop-shadow(0 3px 12px #041e2fa8);animation:bxTitle 2.45s 1.15s ease-out both}
+#dawn #dawnLine{font:500 clamp(1.05rem,1.52vw,1.45rem)/1.8 var(--serif);margin:clamp(16px,3.8vh,44px) 0 0;letter-spacing:.105em;text-indent:.105em;color:#fff0d3;text-shadow:0 2px 6px #04101e,0 1px 18px #021220;animation:bxType 1.8s 2.8s ease-out both}
+#dawn #enterDawn{
+ position:absolute;display:flex;bottom:max(10%,env(safe-area-inset-bottom));left:var(--mark);
+ transform:translateX(-50%);align-items:center;gap:1em;width:max-content;padding:12px 20px;min-height:48px;
+ font:500 1rem/1.5 var(--serif);letter-spacing:.28em;color:#ffefcf;text-shadow:0 1px 5px #061624,0 2px 12px #061624;
+ background:none;border:0;border-radius:0;box-shadow:none;animation:bxType 1.4s 4.1s ease-out both
+}
+#dawn #enterDawn::before,#dawn #enterDawn::after{content:"";display:block;width:36px;height:1px;background:linear-gradient(to right,transparent,#ffd193);transition:width .32s ease}
+#dawn #enterDawn::after{transform:rotate(180deg);margin-left:-.28em}
+#dawn #enterDawn:hover::before,#dawn #enterDawn:hover::after{width:52px}
+#dawn #enterDawn:focus-visible{outline:1px solid #ffdf97;outline-offset:3px}
+@keyframes bxPull{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes bxSun{from{opacity:.33}to{opacity:.94}}
+@keyframes bxVeil{from{opacity:.17}to{opacity:1}}
+@keyframes bxTitle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bxType{from{opacity:0}to{opacity:1}}
+@keyframes bxReveal{from{opacity:1}to{opacity:0}}
+@media(max-aspect-ratio:13/10){
+ #dawn{--mark:50%;--baseline:54%;--anchor:39%;--sign:min(57vw,33vh,340px)}
+ #dawn .inlet::after{background:linear-gradient(180deg,transparent 24%,#07193215 31%,#071d3687 40%,#081d35bf 53%,#061931b3 63%,#09223730 76%,#071d3433 83%,#06182ec9 100%)}
+ #dawn .firstLight{background:radial-gradient(ellipse 87% 45% at 2% 1%,#ffe9b6cb,#ffae8096 27%,#ee7a8859 60%,transparent 100%)}
+ #dawn #dawnLine{font-size:clamp(1rem,3.95vw,1.3rem);letter-spacing:.07em;margin-top:1.2em}
+ #dawn #enterDawn{bottom:max(4.5%,env(safe-area-inset-bottom))}
+}
+@media(min-aspect-ratio:13/10) and (max-width:940px){
+ #dawn{--mark:72%;--sign:min(29vw,38vh)}
+ #dawn #dawnLine{font-size:1rem;letter-spacing:.03em}
+}
+@media(max-width:365px){#dawn #dawnLine{letter-spacing:0;font-size:1rem}}
+@media(max-height:460px){
+ #dawn{--baseline:47%;--sign:min(44vw,42vh)}
+ #dawn #enterDawn{bottom:max(4%,env(safe-area-inset-bottom))}
+ #dawn #dawnLine{margin-top:12px}
+}
+@media(min-aspect-ratio:2/1){
+ #dawn canvas{width:min(100%,192dvh);height:100%;object-position:40% 50%;
+  mask-image:linear-gradient(to right,#000 76%,transparent 100%)}
+ #dawn .inlet{background:linear-gradient(180deg,#193a50,#17384c 56%,#102b44)}
+}
+@media(prefers-reduced-motion:reduce){
+ #dawn,#dawn *,#dawn ::after,#dawn::after,#dawn ::before{animation:none!important;transition:none!important}
+}
+/* Prevent the underlying annual panel from flashing while the bundled game loads. */
+#waterline{position:fixed;inset:0;z-index:9999;background:#10293c;pointer-events:none;animation:bxUnlock 0s 8s forwards}
+@keyframes bxUnlock{to{visibility:hidden}}
